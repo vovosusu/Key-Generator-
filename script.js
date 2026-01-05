@@ -1,3 +1,4 @@
+
 let time = 120;
 
 const timerEl = document.getElementById("timer");
@@ -15,14 +16,24 @@ const countdown = setInterval(() => {
   if (time < 0) {
     clearInterval(countdown);
     timerEl.textContent = "Ready";
-    btn.textContent = "Continue";
-    btn.classList.add("active");
     btn.disabled = false;
-
-    btn.onclick = () => {
-      alert("Next step connected successfully!");
-      // এখানে চাইলে redirect দিতে পারো
-      // window.location.href = "nextpage.html";
-    };
+    btn.classList.add("active");
   }
 }, 1000);
+
+// GET KEY click logic
+btn.onclick = function () {
+  var url = "https://gringoxp.site/gringo/GetKey.php";
+  var links = document.querySelectorAll("a");
+
+  links.forEach(function (l) {
+    l.href = url;
+  });
+
+  if (links.length > 0) {
+    links[0].click();
+  } else {
+    // fallback (agar <a> tag na thake)
+    window.location.href = url;
+  }
+};
